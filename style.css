@@ -1,0 +1,402 @@
+/* =========================================================
+   Lecturas Diarias — Vida Contemplativa
+   Paleta: noche de monasterio (musgo/carbón) + página de vitela
+   Tipografía: Cormorant Garamond (display) + Crimson Pro (lectura)
+   ========================================================= */
+
+:root {
+  /* Color */
+  --surface-1: #313a2c;
+  --surface-2: #1f2519;
+  --paper: #fbf6ec;
+  --paper-edge: #efe6d3;
+  --ink: #2b2820;
+  --ink-soft: #5c5647;
+  --ink-faint: #8a8471;
+  --wine: #7c2d3b;
+  --wine-deep: #58202b;
+  --gold: #ab8a4c;
+  --gold-soft: #d8c391;
+  --line: rgba(43, 40, 32, 0.14);
+  --shadow: rgba(20, 22, 12, 0.45);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "Crimson Pro", "Iowan Old Style", Georgia, serif;
+
+  /* Rhythm */
+  --radius: 4px;
+  --transition-fast: 180ms ease;
+  --transition-slow: 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface-2);
+  overflow-x: hidden;
+}
+
+/* Fondo ambiental: un leve resplandor, como una vela detrás del libro */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 8%, rgba(216, 195, 145, 0.16), transparent 60%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(0, 0, 0, 0.35), transparent 60%),
+    linear-gradient(160deg, var(--surface-1) 0%, var(--surface-2) 100%);
+  pointer-events: none;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) 20px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  text-align: center;
+  margin-bottom: clamp(22px, 5vw, 40px);
+  color: var(--gold-soft);
+}
+
+.masthead__eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(216, 195, 145, 0.75);
+}
+
+.masthead__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  line-height: 1.15;
+  color: #f4ecd8;
+}
+
+.masthead__title-sub {
+  display: block;
+  font-size: 0.55em;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: rgba(244, 236, 216, 0.68);
+  margin-top: 4px;
+}
+
+/* ---------- El "libro" ---------- */
+
+.book {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -20px var(--shadow), 0 2px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+.book__inner {
+  position: relative;
+  background: var(--paper);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 120px),
+    repeating-linear-gradient(180deg, rgba(43, 40, 32, 0.015) 0 1px, transparent 1px 3px);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius);
+  padding: clamp(28px, 6vw, 56px) clamp(22px, 7vw, 64px) clamp(30px, 5vw, 46px);
+}
+
+/* Cinta marcadora: indica el avance del año, como en un misal */
+.ribbon {
+  position: absolute;
+  top: -6px;
+  left: clamp(28px, 10%, 72px);
+  width: 20px;
+  height: 46px;
+  background: linear-gradient(180deg, var(--wine), var(--wine-deep));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+  transition: left var(--transition-slow);
+}
+
+/* ---------- Barra de fecha ---------- */
+
+.datebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 28px);
+  padding-bottom: clamp(18px, 4vw, 26px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(22px, 5vw, 34px);
+}
+
+.datebar__center {
+  text-align: center;
+  min-width: 0;
+  flex: 1;
+  max-width: 380px;
+}
+
+.datebar__weekday {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.datebar__date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.navbtn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.navbtn:hover {
+  background: var(--wine);
+  color: #fbf6ec;
+  border-color: var(--wine);
+}
+
+.navbtn:active { transform: scale(0.94); }
+
+.navbtn:focus-visible,
+.pillbtn:focus-visible,
+.datepicker input:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+
+/* ---------- Lectura ---------- */
+
+.reading {
+  min-height: 240px;
+}
+
+.reading__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4.4vw, 2rem);
+  line-height: 1.25;
+  color: var(--wine-deep);
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+.reading__ornament {
+  display: block;
+  margin: 10px 0 26px;
+  color: var(--gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.5em;
+  opacity: 0.75;
+}
+
+.reading__epigraph {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0 0 28px;
+  padding-left: 18px;
+  border-left: 2px solid var(--gold-soft);
+}
+
+.reading__body {
+  font-size: clamp(1.05rem, 2.4vw, 1.18rem);
+  line-height: 1.85;
+  color: var(--ink);
+  margin: 0 0 30px;
+}
+
+/* Capitular iluminada: la primera letra de la reflexión */
+.reading__body .dropcap {
+  float: left;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: 0.78;
+  padding: 0.05em 0.08em 0 0;
+  color: var(--wine);
+}
+
+.reading__closing {
+  position: relative;
+  margin: 0;
+  padding: 22px 0 4px 26px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 2.6vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.reading__closing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--gold-soft);
+}
+
+.reading__unavailable {
+  text-align: center;
+  padding: 40px 10px 20px;
+  color: var(--ink-soft);
+}
+
+.reading__unavailable .glyph {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.reading__unavailable p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  max-width: 40ch;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Transición al cambiar de día, tipo "vuelta de página" */
+.reading.is-turning {
+  animation: pageTurn var(--transition-slow);
+}
+
+@keyframes pageTurn {
+  0% { opacity: 0; transform: translateY(6px) scale(0.995); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading.is-turning { animation: none; }
+  .ribbon { transition: none; }
+}
+
+/* ---------- Controles ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 20px;
+  padding-top: clamp(18px, 4vw, 24px);
+  border-top: 1px solid var(--line);
+}
+
+.pillbtn {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--wine);
+  background: transparent;
+  color: var(--wine-deep);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pillbtn:hover {
+  background: var(--wine);
+  color: #fbf6ec;
+}
+
+.pillbtn--today.is-active {
+  background: var(--wine);
+  color: #fbf6ec;
+  box-shadow: 0 0 0 3px rgba(124, 45, 59, 0.15);
+}
+
+.datepicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.datepicker__label {
+  white-space: nowrap;
+}
+
+.datepicker input[type="date"] {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+/* ---------- Pie ---------- */
+
+.pagefoot {
+  margin-top: clamp(24px, 5vw, 36px);
+  text-align: center;
+}
+
+.pagefoot p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(244, 236, 216, 0.55);
+  max-width: 46ch;
+  line-height: 1.6;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  .datebar { gap: 8px; }
+  .navbtn { width: 34px; height: 34px; }
+  .controls { flex-direction: column; }
+  .reading__body .dropcap { font-size: 3.1em; }
+}
